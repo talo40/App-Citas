@@ -1,0 +1,14 @@
+<ion-card *ngIf="quote">
+  <ion-card-header>
+    <ion-card-title class="ion-text-center">"{{ quote.phrase }}"</ion-card-title>
+  </ion-card-header>
+  <ion-card-content class="ion-text-right">
+    <ion-note>- {{ quote.author }}</ion-note>
+  </ion-card-content>
+  
+  <div class="ion-text-right" *ngIf="showDeleteButton">
+    <ion-button fill="clear" color="danger" (click)="onDelete()">
+      <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+</ion-card>

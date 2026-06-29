@@ -1,0 +1,29 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Configuración
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Configuración</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Preferencias de la aplicación</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-label>
+        <h2>Borrar citas en el inicio</h2>
+        <p>Permite eliminar la cita aleatoria desde la pestaña Inicio.</p>
+      </ion-label>
+      <ion-toggle [checked]="settingsService.canDeleteFromHome" (ionChange)="onToggleChange($event)"></ion-toggle>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

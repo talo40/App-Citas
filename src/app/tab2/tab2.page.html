@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Gestión de Citas
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Gestión</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Agregar Nueva Cita</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="quoteForm" (ngSubmit)="addQuote()">
+        <ion-item>
+          <ion-input label="Frase" labelPlacement="floating" formControlName="phrase" type="text" placeholder="Ej: La vida es bella"></ion-input>
+        </ion-item>
+        <ion-note color="danger" class="ion-padding-start" *ngIf="quoteForm.get('phrase')?.invalid && (quoteForm.get('phrase')?.dirty || quoteForm.get('phrase')?.touched)">
+          La frase es obligatoria y debe tener al menos 5 caracteres.
+        </ion-note>
+
+        <ion-item>
+          <ion-input label="Autor" labelPlacement="floating" formControlName="author" type="text" placeholder="Ej: Anónimo"></ion-input>
+        </ion-item>
+        <ion-note color="danger" class="ion-padding-start" *ngIf="quoteForm.get('author')?.invalid && (quoteForm.get('author')?.dirty || quoteForm.get('author')?.touched)">
+          El autor es obligatorio y debe tener al menos 2 caracteres.
+        </ion-note>
+
+        <ion-button expand="block" type="submit" [disabled]="!quoteForm.valid" class="ion-margin-top">
+          Guardar Cita
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <h2 class="ion-padding-start">Citas Guardadas</h2>
+  <div *ngIf="quotes.length === 0" class="ion-text-center ion-padding">
+    <ion-text color="medium">No hay citas registradas.</ion-text>
+  </div>
+  
+  <app-quote-card 
+    *ngFor="let quote of quotes" 
+    [quote]="quote" 
+    [showDeleteButton]="true"
+    (delete)="deleteQuote($event)">
+  </app-quote-card>
+
+</ion-content>
