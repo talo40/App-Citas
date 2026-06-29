@@ -32,7 +32,7 @@
         <ion-note color="danger" class="ion-padding-start" *ngIf="quoteForm.get('author')?.invalid && (quoteForm.get('author')?.dirty || quoteForm.get('author')?.touched)">
           El autor es obligatorio y debe tener al menos 2 caracteres.
         </ion-note>
-
+        | El boton agregar se mantiene deshabilitado hasta que se se cumplan las condiciones para agregar cuota.
         <ion-button expand="block" type="submit" [disabled]="!quoteForm.valid" class="ion-margin-top">
           Guardar Cita
         </ion-button>
